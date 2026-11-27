@@ -73,9 +73,11 @@ const garanties = [
       </div>
 
       <!-- Filtres -->
-      <div class="anim anim-up mt-8 flex flex-wrap gap-2" role="group" aria-label="Filtrer les réalisations" data-delay="60">
+      <!-- Mobile : bandeau qui défile (4 lignes de pastilles mangeaient un demi-écran).
+           À partir de sm, retour au retour à la ligne classique. -->
+      <div id="filtres" class="anim anim-up mt-8 -mx-6 px-6 flex gap-2 overflow-x-auto sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="group" aria-label="Filtrer les réalisations" data-delay="60">
         {filters.map((f, i) => (
-          <button type="button" data-filter={f.key} aria-pressed={i === 0 ? 'true' : 'false'} class="filter-pill shrink-0 px-4 py-2 rounded-full text-sm font-semibold">{f.label}</button>
+          <button type="button" data-filter={f.key} aria-pressed={i === 0 ? 'true' : 'false'} class="filter-pill shrink-0 px-4 py-3 sm:py-2 rounded-full text-sm font-semibold">{f.label}</button>
         ))}
       </div>
 
@@ -127,15 +129,15 @@ const garanties = [
   <div id="projModal" class="fixed inset-0 z-[80] hidden" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
     <div class="absolute inset-0 bg-ink/70 backdrop-blur-sm" data-close></div>
     <div class="relative z-10 min-h-full flex items-center justify-center p-4">
-      <div id="pmPanel" data-lenis-prevent class="w-full max-w-3xl max-h-[90vh] overflow-y-auto overscroll-contain bg-white rounded-2xl shadow-2xl">
+      <div id="pmPanel" data-lenis-prevent class="w-full max-w-3xl max-h-[90dvh] overflow-y-auto overscroll-contain bg-white rounded-2xl shadow-2xl">
         <!-- Galerie -->
         <div class="relative">
           <div id="pmMain" class="relative aspect-[16/9] bg-gradient-to-br from-paper to-slate-200/70 flex items-center justify-center overflow-hidden"></div>
           <span id="pmCat" class="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-white/95 text-ink text-xs font-bold px-3 py-1.5 rounded-full shadow-soft"></span>
           <span id="pmCounter" class="absolute bottom-3 right-3 inline-flex items-center gap-1 text-[11px] font-semibold text-white bg-ink/70 px-2.5 py-1 rounded-full"></span>
-          <button type="button" id="pmPrev" aria-label="Image précédente" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 text-ink flex items-center justify-center hover:bg-white shadow-soft"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
-          <button type="button" id="pmNext" aria-label="Image suivante" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 text-ink flex items-center justify-center hover:bg-white shadow-soft"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
-          <button type="button" data-close aria-label="Fermer" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 text-ink flex items-center justify-center hover:bg-white shadow-soft"><i data-lucide="x" class="w-5 h-5"></i></button>
+          <button type="button" id="pmPrev" aria-label="Image précédente" class="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 md:w-9 md:h-9 rounded-full bg-white/90 text-ink flex items-center justify-center hover:bg-white shadow-soft"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+          <button type="button" id="pmNext" aria-label="Image suivante" class="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 md:w-9 md:h-9 rounded-full bg-white/90 text-ink flex items-center justify-center hover:bg-white shadow-soft"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+          <button type="button" data-close aria-label="Fermer" class="absolute top-3 right-3 w-11 h-11 md:w-9 md:h-9 rounded-full bg-white/95 text-ink flex items-center justify-center hover:bg-white shadow-soft"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
         <div id="pmThumbs" class="flex gap-2 p-3 overflow-x-auto border-b border-slate-100 bg-paper/50 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"></div>
         <div class="p-6 md:p-8 pb-5">
@@ -157,6 +159,7 @@ const garanties = [
     (function () {
       // --- Filtres (état piloté par aria-pressed) ---
       var btns = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+      var bande = document.getElementById('filtres');
       var cards = Array.prototype.slice.call(document.querySelectorAll('.proj-card'));
       function applyFilter(f) {
         cards.forEach(function (c) {
@@ -164,7 +167,12 @@ const garanties = [
           c.classList.toggle('hidden', !show);
         });
         btns.forEach(function (b) {
-          b.setAttribute('aria-pressed', b.getAttribute('data-filter') === f ? 'true' : 'false');
+          var actif = b.getAttribute('data-filter') === f;
+          b.setAttribute('aria-pressed', actif ? 'true' : 'false');
+          // Bandeau déroulant sur mobile : ramener la pastille choisie dans le champ.
+          if (actif && bande && bande.scrollWidth > bande.clientWidth) {
+            bande.scrollTo({ left: Math.max(0, b.offsetLeft - 24), behavior: 'smooth' });
+          }
         });
       }
       btns.forEach(function (b) {

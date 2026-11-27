@@ -74,7 +74,11 @@ html.lenis, html.lenis body { height: auto; }
   }
   .scard:hover::after { opacity: 1; }
   .scard.scard-dark::after { background: radial-gradient(240px circle at var(--mx,50%) var(--my,50%), rgba(48,194,147,.18), transparent 62%); }
-  .scard > * { position: relative; z-index: 3; }
+  /* Les enfants en flux passent au-dessus des décorations de la carte.
+     `:not(.absolute)` est indispensable : cette règle est émise après les
+     utilitaires Tailwind, à spécificité égale elle gagnait et faisait
+     retomber dans le flux les calques posés en absolu (photo, dégradé). */
+  .scard > *:not(.absolute) { position: relative; z-index: 3; }
 
   /* Hero dark gradient + glows */
   .hero-dark { background:

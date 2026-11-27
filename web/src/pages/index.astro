@@ -126,7 +126,7 @@ const partenaires = [
   </section>
 
   <!-- ============ NOS ACTIVITÉS ============ -->
-  <section id="services" class="pb-24 pt-6 bg-paper">
+  <section id="services" class="pb-16 md:pb-24 pt-6 bg-paper">
     <div class="mx-auto max-w-7xl px-6">
       <div class="max-w-3xl anim anim-up">
         <span class="text-brand-blue font-semibold uppercase tracking-wide text-sm">Notre expertise</span>
@@ -177,7 +177,7 @@ const partenaires = [
   </section>
 
   <!-- ============ REALISATIONS / MATERIEL ============ -->
-  <section id="realisations" class="relative overflow-hidden py-24 bg-ink text-white">
+  <section id="realisations" class="relative overflow-hidden py-16 md:py-24 bg-ink text-white">
     <div class="blob absolute -top-24 -left-24 w-[380px] h-[380px] rounded-full bg-brand-blue/10 blur-3xl pointer-events-none" data-parallax="0.06" aria-hidden="true"></div>
     <div class="relative mx-auto max-w-7xl px-6">
       <div class="grid lg:grid-cols-2 gap-x-10 gap-y-4 items-end">
@@ -207,13 +207,18 @@ const partenaires = [
             <i data-lucide="wrench" class="w-5 h-5"></i>
             <span class="font-semibold uppercase tracking-wide text-sm">Nos moyens techniques</span>
           </div>
-          <ul class="mt-5 flex-1">
-            {materiel.map((m) => (
-              <li class="flex items-center gap-3.5 py-3 border-b border-white/5 last:border-0">
-                <span class="w-10 h-10 rounded-lg bg-white/[0.06] flex items-center justify-center shrink-0"><i data-lucide={m.icon} class="w-5 h-5 text-brand-blue"></i></span>
-                <span class="font-medium">{m.name}</span>
-              </li>
-            ))}
+          <!-- Mobile : deux colonnes compactes, la liste à sept lignes faisait
+               plus d'un demi-écran. À partir de lg, la liste séparée d'origine. -->
+          <ul class="mt-5 flex-1 grid grid-cols-2 gap-x-3 lg:block">
+            {materiel.map((m, i) => {
+              const pleineLigne = materiel.length % 2 === 1 && i === materiel.length - 1;
+              return (
+                <li class:list={["flex items-center gap-2.5 py-2 lg:gap-3.5 lg:py-3 lg:border-b lg:border-white/5 lg:last:border-0", pleineLigne && "col-span-2 lg:col-span-1"]}>
+                  <span class="w-8 h-8 lg:w-10 lg:h-10 rounded-lg bg-white/[0.06] flex items-center justify-center shrink-0"><i data-lucide={m.icon} class="w-4 h-4 lg:w-5 lg:h-5 text-brand-blue"></i></span>
+                  <span class="font-medium text-[14px] leading-tight lg:text-base">{m.name}</span>
+                </li>
+              );
+            })}
           </ul>
           <p class="mt-5 text-white/55 text-[15px] leading-relaxed">Des engins entretenus et performants pour intervenir efficacement, quelle que soit la complexité du terrain.</p>
         </div>
@@ -222,19 +227,21 @@ const partenaires = [
   </section>
 
   <!-- ============ ZONE ============ -->
-  <section id="zone" class="py-24 bg-paper">
+  <section id="zone" class="py-16 md:py-24 bg-paper">
     <div class="mx-auto max-w-7xl px-6">
       <div class="grid lg:grid-cols-2 gap-14 items-center">
         <div class="anim anim-up">
           <span class="text-brand-blue font-semibold uppercase tracking-wide text-sm">Zone d'intervention</span>
           <h2 class="font-display font-bold text-[clamp(2rem,4vw,3rem)] mt-3 leading-tight">Présents dans tout le <span class="fibre-text">Grand Ouest</span></h2>
           <p class="mt-4 text-slate2 text-lg">Une équipe locale et réactive, au plus près de vos chantiers, de la Bretagne à la Gironde.</p>
-          <ul class="mt-8 space-y-0">
+          <!-- Mobile : la région et ses départements coulent dans le même
+               paragraphe, la version en deux colonnes reprend à partir de sm. -->
+          <ul class="mt-6 sm:mt-8 space-y-0 leading-snug sm:leading-normal">
             {zones.map((z) => (
-              <li class="flex flex-col sm:flex-row sm:gap-4 py-3.5 border-b border-slate-200/70">
-                <span class="w-full sm:w-44 shrink-0 flex items-center gap-2 font-semibold text-ink"><i data-lucide="map-pin" class="w-4 h-4 text-brand-blue"></i> {z.region}</span>
-                <span class="mt-1 sm:mt-0 text-slate2 text-[15px]">
-                  {z.deps.map((d, i) => (
+              <li class="sm:flex sm:gap-4 py-2.5 sm:py-3.5 border-b border-slate-200/70">
+                <span class="sm:w-44 shrink-0 inline-flex sm:flex items-center gap-1.5 sm:gap-2 font-semibold text-ink align-baseline"><i data-lucide="map-pin" class="w-4 h-4 text-brand-blue"></i> {z.region}</span>
+                <span class="sm:mt-0 text-slate2 text-[14px] sm:text-[15px]">
+                  <span class="sm:hidden"> · </span>{z.deps.map((d, i) => (
                     <span><span data-dep={d} class="zone-dep cursor-default transition hover:text-brand-blue">{d}</span>{i < z.deps.length - 1 ? ', ' : ''}</span>
                   ))}
                 </span>
@@ -263,7 +270,7 @@ const partenaires = [
   </section>
 
   <!-- ============ CONFIANCE + PARTENAIRES ============ -->
-  <section class="py-20 md:py-24 bg-paper">
+  <section class="py-16 md:py-24 bg-paper">
     <div class="mx-auto max-w-7xl px-6">
       <!-- Clients : logo-wall encadré -->
       <div class="text-center max-w-2xl mx-auto">
@@ -272,10 +279,14 @@ const partenaires = [
         <p class="anim anim-up mt-4 text-slate2" data-delay="100">Nous intervenons aux côtés de donneurs d'ordre et de collectivités du Grand Ouest.</p>
       </div>
       <div class="anim anim-up mt-10 rounded-3xl border border-slate-100 shadow-soft overflow-hidden grid grid-cols-2 md:grid-cols-4 gap-px bg-slate-100" data-delay="140">
-        {clients.map((c) => {
+        {clients.map((c, i) => {
           const Tag = c.url ? 'a' : 'span';
+          // Grille à 2 colonnes sur mobile : si le nombre de logos est impair,
+          // le dernier occupe la ligne entière, sinon il reste une case vide
+          // entre lui et l'invite « Et vous ? ».
+          const pleineLigne = clients.length % 2 === 1 && i === clients.length - 1;
           return (
-            <div class="group bg-white flex items-center justify-center px-6 py-10 md:py-12 transition-colors duration-300 hover:bg-paper">
+            <div class:list={["group bg-white flex items-center justify-center px-6 py-6 md:py-12 transition-colors duration-300 hover:bg-paper", pleineLigne && "col-span-2 md:col-span-1"]}>
               {c.file ? (
                 <Tag
                   class:list={["logo-mono max-w-full h-[var(--lh-sm)] md:h-[var(--lh)] grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110", c.url && "cursor-pointer"]}
@@ -299,7 +310,7 @@ const partenaires = [
           );
         })}
         <!-- cellule finale : invite (étendue sur 2 colonnes pour combler la grille) -->
-        <div class="col-span-2 md:col-span-1 bg-white flex flex-col sm:flex-row md:flex-col items-center justify-center gap-x-3 gap-y-1 text-center px-6 py-10 md:py-12">
+        <div class="col-span-2 md:col-span-1 bg-white flex flex-col sm:flex-row md:flex-col items-center justify-center gap-x-3 gap-y-1 text-center px-6 py-6 md:py-12">
           <span class="font-display font-bold text-ink leading-tight">Et&nbsp;vous&nbsp;?</span>
           <a href="/contact" class="inline-flex items-center gap-1 text-brand-blue font-semibold text-sm hover:gap-2 transition-all">Travaillons ensemble <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
         </div>
@@ -400,6 +411,8 @@ const partenaires = [
           rgba(11,15,20,.93) 85%, rgba(11,15,20,.94) 100%);
       }
       .hero-shot{ min-height:560px; }
+      /* Le voile monte à .94 en haut : un rail noir y devient invisible. */
+      .hero-meta .bar{ background:rgba(255,255,255,.22); }
     }
     @media (prefers-reduced-motion: reduce){
       .hero-img{ transition:none; animation:none }
