@@ -42,3 +42,6 @@ web/public/data/*.bak
 
 # Échanges privés avec le client (tarifs, coordonnées) : le dépôt est PUBLIC.
 contexte_quentin_echanges_complets.txt
+
+# Brief d'appel interne (tarifs) : le dépôt est PUBLIC.
+brief-appel-quentin.md
